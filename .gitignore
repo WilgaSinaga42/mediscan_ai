@@ -1,0 +1,25 @@
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Virtual Environment
+venv/
+env/
+.env
+
+# Model file yang terlalu besar (Opsional)
+# Kalau best.pt ukurannya > 100MB, dia tidak bisa diupload ke GitHub biasa.
+# Kalau di bawah 100MB, biarkan saja (jangan tulis best.pt disini).
+
+# VS Code settings
+.vscode/
+
+# Temporary audio files
+temp_suara.mp3
+temp_suara.wav
+*.csv
+
+# Abaikan Model dan Dataset Besar
+*.pth
+*.tar.gz
+ind/

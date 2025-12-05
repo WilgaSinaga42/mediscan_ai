@@ -1,0 +1,35 @@
+# FILE: C:/mediscan2/obat_kemasan/data.yaml
+
+# Pastikan path ini menunjuk ke folder "obat_kemasan"
+train: C:/mediscan2/obat_kemasan/train/images
+val: C:/mediscan2/obat_kemasan/valid/images
+test: C:/mediscan2/obat_kemasan/test/images
+
+nc: 26
+names: 
+  - Antangin
+  - Bejo
+  - Biogesic
+  - Bodrex
+  - Decolgen
+  - Diatabs
+  - Enervon-C
+  - Entrostop
+  - Insto
+  - Komix
+  - Mixagrip
+  - Mylanta
+  - Oskadon
+  - Panadol
+  - Paracetamol
+  - Paramex
+  - Pilkita
+  - Procold
+  - Promag
+  - Salonpas
+  - Sanaflu
+  - Sumagesic
+  - Tolak Angin
+  - Ultraflu
+  - Vicee 500
+  - medicine-package

@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediScan AI - Intelligent Drug Detection</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- RESET & BASIC --- */
+        :root {
+            --primary: #00b894; /* Hijau Medis */
+            --secondary: #0984e3; /* Biru Tech */
+            --google-color: #f39c12; /* Orange Google */
+            --dark: #2d3436;
+            --light: #dfe6e9;
+            --bg: #f4f7f6;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg);
+            color: var(--dark);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* --- HEADER MEWAH --- */
+        header {
+            background: white;
+            width: 100%;
+            padding: 1.5rem 0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            text-align: center;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--dark);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        /* Header Controls (Status + Tombol Tim) */
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            background: rgba(0, 184, 148, 0.1);
+            color: var(--primary);
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .btn-team {
+            text-decoration: none;
+            color: #636e72;
+            font-size: 0.85rem;
+            font-weight: 600;
+            border: 1px solid #b2bec3;
+            padding: 5px 15px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .btn-team:hover {
+            background-color: var(--secondary);
+            color: white;
+            border-color: var(--secondary);
+            transform: translateY(-2px);
+        }
+
+        .dot {
+            height: 8px;
+            width: 8px;
+            background-color: var(--primary);
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 8px;
+            animation: pulse 1.5s infinite;
+        }
+
+        /* --- MAIN CONTAINER --- */
+        .container {
+            max-width: 1200px;
+            width: 90%;
+            margin: 30px auto;
+            display: grid;
+            grid-template-columns: 3fr 1fr; /* Video lebar, Panel info kecil */
+            gap: 30px;
+            align-items: start;
+        }
+
+        /* --- VIDEO BOX --- */
+        .video-wrapper {
+            background: black;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+            position: relative;
+            border: 4px solid white;
+        }
+
+        img {
+            width: 100%;
+            display: block;
+        }
+
+        /* Animasi Garis Scan */
+        .scan-line {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(to right, transparent, var(--primary), transparent);
+            box-shadow: 0 0 15px var(--primary);
+            animation: scan 3s linear infinite;
+            opacity: 0.7;
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        .overlay-ui {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            color: white;
+            font-family: monospace;
+            font-size: 0.9rem;
+            opacity: 0.8;
+            pointer-events: none;
+            text-shadow: 1px 1px 2px black;
+        }
+
+        /* --- SIDEBAR INFO --- */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            margin-top: 0;
+            color: var(--secondary);
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card p {
+            font-size: 0.9rem;
+            color: #636e72;
+            line-height: 1.6;
+            margin-bottom: 0;
+        }
+
+        /* --- STYLE BARU UNTUK KONTROL SUARA --- */
+        .voice-controls {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .btn-voice {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: var(--light);
+            color: #636e72;
+        }
+
+        .btn-voice:hover {
+            opacity: 0.9;
+            transform: scale(1.02);
+        }
+
+        /* Active States */
+        .active-cewek {
+            background: #e84393 !important; /* Pink */
+            color: white !important;
+            box-shadow: 0 4px 10px rgba(232, 67, 147, 0.4);
+        }
+
+        .active-cowok {
+            background: var(--secondary) !important; /* Biru */
+            color: white !important;
+            box-shadow: 0 4px 10px rgba(9, 132, 227, 0.4);
+        }
+
+        .active-google {
+            background: var(--google-color) !important; /* Orange */
+            color: white !important;
+            box-shadow: 0 4px 10px rgba(243, 156, 18, 0.4);
+        }
+
+        /* --- END STYLE BARU --- */
+
+        .instruction-list {
+            padding-left: 20px;
+            margin: 10px 0 0 0;
+            font-size: 0.85rem;
+            color: #636e72;
+        }
+        .instruction-list li { margin-bottom: 8px; }
+
+        /* --- FOOTER --- */
+        footer {
+            margin-top: auto;
+            padding: 20px;
+            text-align: center;
+            color: #b2bec3;
+            font-size: 0.8rem;
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0, 184, 148, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(0, 184, 148, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0, 184, 148, 0); }
+        }
+
+        @keyframes scan {
+            0% { top: 0%; opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { top: 100%; opacity: 0; }
+        }
+
+        /* Responsive Mobile */
+        @media (max-width: 900px) {
+            .container { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Medi<span>Scan</span> AI</div>
+        
+        <div class="header-controls">
+            <div class="status-badge">
+                <span class="dot"></span> SYSTEM ONLINE
+            </div>
+            <a href="/team" class="btn-team">👥 Tim Kami</a>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="video-section">
+            <div class="video-wrapper">
+                <div class="scan-line"></div>
+                
+                <div class="overlay-ui">
+                    > YOLOv8 MODEL LOADED (26 CLASSES)<br>
+                    > OCR ENGINE ACTIVE<br>
+                    > VOICE ASSISTANT READY
+                </div>
+
+                <img src="{{ url_for('video_feed') }}" alt="Live Video Feed">
+            </div>
+        </div>
+
+        <div class="sidebar">
+            
+            <div class="card">
+                <h3>🎛️ Pengaturan Suara</h3>
+                <p>Pilih jenis suara asisten AI:</p>
+                
+                <div class="voice-controls">
+                    <button class="btn-voice active-cewek" id="btn-cewek" onclick="setMode('cewek')">
+                        👩 Edge TTS (Cewek)
+                    </button>
+                    
+                    <button class="btn-voice" id="btn-cowok" onclick="setMode('cowok')">
+                        👨 Edge TTS (Cowok)
+                    </button>
+
+                    <button class="btn-voice" id="btn-google" onclick="setMode('google')">
+                        🤖 Google TTS (Std)
+                    </button>
+                </div>
+            </div>
+            <div class="card">
+                <h3>💊 Deteksi Cerdas</h3>
+                <p>Sistem ini menggunakan <strong>Computer Vision</strong> untuk mengenali kemasan obat secara instan dan memberikan informasi medis yang akurat.</p>
+            </div>
+
+            <div class="card">
+                <h3>📅 Cek Kadaluarsa (OCR)</h3>
+                <p>Fitur <strong>Optical Character Recognition</strong> membaca tanggal EXP pada kemasan.</p>
+                <ul class="instruction-list">
+                    <li>Arahkan tulisan EXP ke kotak putih.</li>
+                    <li>Jarak optimal: <strong>15-20 cm</strong>.</li>
+                    <li>Tahan posisi selama <strong>2 detik</strong>.</li>
+                    <li>Pastikan cahaya cukup terang.</li>
+                </ul>
+            </div>
+            
+            <div class="card" style="border-left: 5px solid #00b894;">
+                <h3>📂 Auto Log</h3>
+                <p>Semua data obat yang terdeteksi otomatis disimpan ke file <code>riwayat_scan.csv</code>.</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        Developed with ❤️ by PENS Students using Python, Flask, YOLOv8 & OpenCV<br>
+        Running on GPU Accelerated System
+    </footer>
+
+    <script>
+        function setMode(mode) {
+            // 1. Panggil Backend Flask (Python)
+            fetch('/set_mode/' + mode)
+                .then(response => response.json())
+                .then(data => {
+                    console.log("Mode berhasil diubah ke: " + data.mode);
+                    
+                    // 2. Reset semua tombol jadi abu-abu
+                    document.getElementById('btn-cewek').classList.remove('active-cewek');
+                    document.getElementById('btn-cowok').classList.remove('active-cowok');
+                    document.getElementById('btn-google').classList.remove('active-google');
+
+                    // 3. Aktifkan tombol yang diklik
+                    if (mode === 'cewek') {
+                        document.getElementById('btn-cewek').classList.add('active-cewek');
+                    } else if (mode === 'cowok') {
+                        document.getElementById('btn-cowok').classList.add('active-cowok');
+                    } else if (mode === 'google') {
+                        document.getElementById('btn-google').classList.add('active-google');
+                    }
+                })
+                .catch(err => console.error('Error:', err));
+        }
+    </script>
+
+</body>
+</html>
